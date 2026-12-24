@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/navigation/footer";
 import { Navbar } from "@/components/navigation/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
+import { PageBackground } from "@/components/ui/page-background";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <ThemeProvider>
+          <PageBackground />
           <Navbar />
           <main id="main-content" className="flex-1">
             {children}

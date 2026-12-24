@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUpRight, ExternalLink, FolderGit2, Layers } from "lucide-react";
+import { ArrowUpRight, ExternalLink, FolderGit2 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { ProjectPreview } from "@/components/sections/projects/project-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -39,14 +40,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-surface via-surface-elevated to-background p-6 text-center">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-accent-blue transition-transform duration-300 group-hover:scale-105">
-              <Layers className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              Preview Slot · Add screenshot in data/projects.ts
-            </p>
-          </div>
+          <ProjectPreview projectId={project.id} />
         )}
       </div>
 

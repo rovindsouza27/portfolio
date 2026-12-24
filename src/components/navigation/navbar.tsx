@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { AccentPicker } from "@/components/ui/accent-picker";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { navItems } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
@@ -72,6 +73,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <AccentPicker />
           <ThemeToggle />
 
           <button

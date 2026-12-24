@@ -55,7 +55,7 @@ export function SkillsSection() {
                       <Badge
                         key={skill}
                         variant="outline"
-                        className="bg-background/50 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent-blue/50 hover:bg-accent-soft"
+                        className="bg-background/50 px-3 py-1.5 text-xs font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-blue/60 hover:bg-accent-soft hover:shadow-sm"
                       >
                         {skill}
                       </Badge>

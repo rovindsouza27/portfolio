@@ -38,13 +38,25 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(var(--border-strong)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_65%_65%_at_50%_40%,#000_40%,transparent_100%)]"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-accent-blue/8 blur-3xl"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { x: [0, 18, 0], y: [0, -14, 0], scale: [1, 1.06, 1] }
+        }
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-accent-blue/10 blur-3xl"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-0 h-[320px] w-[320px] rounded-full bg-accent-violet/6 blur-3xl"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { x: [0, -16, 0], y: [0, 14, 0], scale: [1, 1.08, 1] }
+        }
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -bottom-24 left-0 h-[320px] w-[320px] rounded-full bg-accent-violet/8 blur-3xl"
       />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10">
@@ -57,12 +69,35 @@ export function HeroSection() {
             </Badge>
           </motion.div>
 
-          <motion.div {...fadeUp(0.08)} className="space-y-3">
-            <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              {siteConfig.name}
+          <div className="space-y-3">
+            <h1 className="flex flex-wrap gap-x-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              {siteConfig.name.split(" ").map((word, idx) => (
+                <span key={word} className="inline-block overflow-hidden">
+                  <motion.span
+                    className="inline-block"
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, y: "100%" }
+                    }
+                    animate={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 1, y: "0%" }
+                    }
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.06 + idx * 0.07,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
             </h1>
             <RoleRotator roles={heroConfig.roles} />
-          </motion.div>
+          </div>
 
           <motion.p
             {...fadeUp(0.16)}

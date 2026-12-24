@@ -23,8 +23,12 @@ export function ExperienceSection() {
               {/* Timeline node */}
               <span
                 aria-hidden="true"
-                className="absolute left-2 top-6 hidden h-4 w-4 rounded-full border-2 border-accent-blue bg-background sm:block"
-              />
+                className="absolute left-2 top-6 hidden h-4 w-4 items-center justify-center rounded-full border-2 border-accent-blue bg-background sm:flex"
+              >
+                {index === 0 ? (
+                  <span className="h-2 w-2 animate-ping rounded-full bg-accent-blue/75" />
+                ) : null}
+              </span>
 
               <Card interactive>
                 <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">

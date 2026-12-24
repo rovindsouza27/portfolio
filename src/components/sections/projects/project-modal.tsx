@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ExternalLink, Layers, X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect } from "react";
+import { ProjectPreview } from "@/components/sections/projects/project-preview";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { GitHubIcon } from "@/components/ui/social-icons";
@@ -104,16 +105,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
-                    <Layers
-                      className="h-6 w-6 text-accent-blue"
-                      aria-hidden="true"
-                    />
-                    <p className="font-mono text-xs text-muted">
-                      Screenshot placeholder — add an image path in{" "}
-                      <span className="text-foreground">src/data/projects.ts</span>
-                    </p>
-                  </div>
+                  <ProjectPreview projectId={project.id} />
                 )}
               </div>
 

@@ -36,4 +36,3 @@ export const speechMessages: SpeechMessage[] = [
     text: "Have an interesting opportunity? Let's connect!",
   },
 ];
-

@@ -34,6 +34,51 @@
   --ring: #3b82f6;
 }
 
+/* Accent Theme: Violet */
+[data-accent="violet"] {
+  --accent-blue: #7c3aed;
+  --accent-violet: #ec4899;
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --ring: #7c3aed;
+}
+
+.dark[data-accent="violet"] {
+  --accent-blue: #8b5cf6;
+  --accent-violet: #f472b6;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --ring: #8b5cf6;
+}
+
+/* Accent Theme: Emerald */
+[data-accent="emerald"] {
+  --accent-blue: #059669;
+  --accent-violet: #0d9488;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --ring: #059669;
+}
+
+.dark[data-accent="emerald"] {
+  --accent-blue: #10b981;
+  --accent-violet: #14b8a6;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --ring: #10b981;
+}
+
+/* Accent Theme: Amber */
+[data-accent="amber"] {
+  --accent-blue: #d97706;
+  --accent-violet: #ea580c;
+  --accent-soft: rgba(217, 119, 6, 0.1);
+  --ring: #d97706;
+}
+
+.dark[data-accent="amber"] {
+  --accent-blue: #f59e0b;
+  --accent-violet: #fb923c;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --ring: #f59e0b;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
